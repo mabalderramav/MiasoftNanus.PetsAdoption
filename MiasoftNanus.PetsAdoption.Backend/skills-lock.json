@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "dr-jskill": {
+      "commit": "a91663785f682a753cc6aa3ddf7d11b8e60472bb",
+      "computedHash": "a861de192cc4b14989e5dc0fb9efece36523fa0ff27b169d7e057bf9971fc705",
+      "skillPath": "SKILL.md",
+      "source": "jdubois/dr-jskill",
+      "sourceType": "github"
+    },
+    "java-code-review": {
+      "commit": "049043449da59b04dc8fa9967466b171be5e49a7",
+      "computedHash": "0e43e12b31d618c20d7197f9dab08e314d2ae25697cef92d6f0d0db6f9a71682",
+      "skillPath": "skills/java-code-review/SKILL.md",
+      "source": "decebals/claude-code-java",
+      "sourceType": "github"
+    },
+    "java-docs": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "07bb8073c5f22f8bb36f0b1b06bc1b728d91fe192f48458d80d737ddf4b40f8f",
+      "skillPath": "skills/java-docs/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "java-junit": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "53d2be39e3fe25b0d3b5f2aa5fee78689b8e1c63d31bb96150190d31429b60fd",
+      "skillPath": "skills/java-junit/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "java-springboot": {
+      "commit": "43a11657b19afaa96568f4736a14f80583b8f583",
+      "computedHash": "7a3a5343773c126e788966041eca919180e3347f01b66d5dea8dd9923cafd897",
+      "skillPath": "skills/java-springboot/SKILL.md",
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
+    },
+    "java-testing": {
+      "commit": "51aa571c25436e667618e27b8ac8c1d500d62aa2",
+      "computedHash": "31ce264f7a224e230153080034692c4940e2ebe57febdf9b71e0a96cc9f47659",
+      "skillPath": "skills/java-testing/SKILL.md",
+      "source": "pluginagentmarketplace/custom-plugin-java",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
