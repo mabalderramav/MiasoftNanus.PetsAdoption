@@ -1,1 +1,5 @@
 rootProject.name = 'MiasoftNanus.PetsAdoption.Backend'
+include 'application'
+include 'domain'
+include 'infrastructure'
+include 'boot'
