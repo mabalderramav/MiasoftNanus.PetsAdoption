@@ -39,13 +39,24 @@ boot ──► infrastructure ──► application ──► domain
 - Source code dependencies only point **inward**. An inner module must never import from an outer one.
 - `domain` and `application` must not import Spring, JPA (`jakarta.persistence`), Jackson, servlet, or any other framework type. Lombok and Log4j2 are the only allowed libraries there.
 - Data crosses boundaries as plain objects (commands, records, domain types) — never as JPA entities or HTTP DTOs.
-- When adding a cross-module dependency, declare it explicitly in the consumer's `build.gradle` (e.g. `implementation project(':domain')`). These are **not wired yet**.
+- Module dependencies are already declared in each `build.gradle` and must stay this way:
+
+  | Module | `build.gradle` dependencies |
+  |---|---|
+  | `domain` | none — never add a project dependency here |
+  | `application` | `project(":domain")` |
+  | `infrastructure` | `project(":domain")`, `project(":application")` |
+  | `boot` | `project(":domain")`, `project(":application")`, `project(":infrastructure")` |
+
+- Never add an outward dependency (e.g. `domain` → `application`, `application` → `infrastructure`); if code seems to need one, introduce a port instead.
+- `implementation` is not transitive: if a module uses another module's classes directly, declare that module explicitly.
+- Framework dependencies (Spring, JPA, …) go only in `infrastructure/build.gradle` or `boot/build.gradle`.
 
 ## Layer rules
 
 ### `domain` — DDD model (Clean: Entities)
 
-One package per aggregate: `pet`, `petType`, `adoption`, `user`. Each contains:
+One package per aggregate: `pet`, `petType`, `adoption`, `user`. Each contains (`petType` has no `objectValue` package yet; create it when needed):
 
 | Package | Put here |
 |---|---|

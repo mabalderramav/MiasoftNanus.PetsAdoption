@@ -2,7 +2,7 @@
 
 Backend for the **MiasoftNanus Pets Adoption** platform: a service for publishing pets, classifying them by type, and managing adoption requests between users.
 
-> **Status:** project initialization. The module layout and build are in place; business code has not been written yet.
+> **Status:** project initialization. The module layout, build and inter-module dependencies are in place; business code has not been written yet.
 
 ## Tech stack
 
@@ -45,6 +45,26 @@ The backend combines three complementary approaches:
 Dependency Rule:  boot ──► infrastructure ──► application ──► domain
 ```
 
+### Module dependencies (Gradle)
+
+These dependencies are already declared in each module's `build.gradle` and enforce the Dependency Rule at compile time:
+
+| Module | Depends on |
+|---|---|
+| `domain` | — (no project dependencies) |
+| `application` | `domain` |
+| `infrastructure` | `domain`, `application` |
+| `boot` | `domain`, `application`, `infrastructure` |
+
+```
+boot ───────────► infrastructure ───────────► application ───────────► domain
+  │                     │                          ▲                     ▲
+  │                     └──────────────────────────┼─────────────────────┤
+  └────────────────────────────────────────────────┴─────────────────────┘
+```
+
+Dependencies use `implementation`, which is **not transitive**: a module must declare every module whose classes it uses directly.
+
 | Module | Clean Architecture layer | Hexagonal role | DDD building blocks |
 |---|---|---|---|
 | `domain` | Enterprise business rules (Entities) | Core of the hexagon | Aggregates, entities, value objects, enums, domain errors & exceptions |
@@ -76,7 +96,7 @@ Each aggregate lives in its own package under `domain/.../domain/`:
 | `adoption` | An adoption request/process linking a user and a pet |
 | `user` | Adopters and publishers |
 
-Every aggregate has the same internal structure:
+Aggregates share the same internal structure (`petType` currently has no `objectValue` package):
 
 | Package | Contents |
 |---|---|
@@ -104,7 +124,8 @@ e.g. `MiasoftNanus.PetsAdoption.Backend.domain.pet.entity`. The infrastructure p
 ├── settings.gradle              # modules: application, domain, infrastructure, boot
 ├── gradle.properties            # daemon JVM args (needed for Java 24+)
 ├── domain/
-│   └── .../domain/{pet,petType,adoption,user}/{entity,objectValue,enum,error,exception}
+│   └── .../domain/{pet,adoption,user}/{entity,objectValue,enum,error,exception}
+│   └── .../domain/petType/{entity,enum,error,exception}
 ├── application/
 │   └── .../application/{port/in,port/iout,command,service}
 ├── infrastructure/
@@ -156,7 +177,7 @@ public class Example {
 
 ## Roadmap
 
-- [ ] Wire module dependencies (`project(':domain')`, etc.) in each `build.gradle`
+- [x] Wire module dependencies (`project(':domain')`, etc.) in each `build.gradle`
 - [ ] Resolve package naming issues (`enum` is a reserved Java keyword; `port/iout` vs `port/out`)
 - [ ] Model the `pet`, `petType`, `user` and `adoption` aggregates
 - [ ] Define inbound/outbound ports and use-case services
