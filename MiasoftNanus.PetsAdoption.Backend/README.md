@@ -4,6 +4,19 @@ Backend for the **MiasoftNanus Pets Adoption** platform: a service for publishin
 
 > **Status:** project initialization. The module layout, build and inter-module dependencies are in place; business code has not been written yet.
 
+## Requirements
+
+The full requirements, including the class diagram, the database diagram and a reference PostgreSQL DDL, are in [.agents/docs/FinalProjectGuidelines.md](.agents/docs/FinalProjectGuidelines.md).
+
+| Operation | Method | Path |
+|---|---|---|
+| Register a pet | `POST` | `/api/pets` |
+| Retrieve pets available for adoption | `GET` | `/api/pets` |
+| Update pet information | `PUT` | `/api/pets/{id}` |
+| Delete a pet | `DELETE` | `/api/pets/{id}` |
+| Register a user | `POST` | `/api/users` |
+| Adopt a pet | `POST` | `/api/adoptions` |
+
 ## Tech stack
 
 | Area | Choice |
@@ -13,6 +26,7 @@ Backend for the **MiasoftNanus Pets Adoption** platform: a service for publishin
 | Logging | Log4j2 2.26.1 (`log4j2.xml` per module) |
 | Boilerplate | Lombok 1.18.48 |
 | Tests | JUnit 6 (Jupiter, via `junit-bom` 6.1.3) |
+| Database | PostgreSQL (planned, not wired yet) |
 
 Shared dependencies are declared once in the root `build.gradle` (`allprojects { plugins.withId('java') { ... } }`), so every module gets logging, Lombok and JUnit automatically.
 
@@ -82,7 +96,7 @@ HTTP request
       → domain aggregates             (business rules & invariants)
       → port/out Repository interface (outbound port)
   → out/jpa Repository adapter        (driven adapter)
-  → database
+  → PostgreSQL
 ```
 
 ### Domain model (DDD)
@@ -106,7 +120,7 @@ Aggregates share the same internal structure (`petType` currently has no `object
 | `error` | Error codes/descriptors for the aggregate |
 | `exception` | Domain exceptions thrown when invariants are violated |
 
-Aggregates reference each other **by ID only** (e.g. `Adoption` holds a `PetId` and a `UserId`, not `Pet` / `User` objects).
+Aggregates reference each other **by ID only** (e.g. `Adoption` holds a `PetId` and a `UserId`, not `Pet` / `User` objects). Fields of each entity are defined in [FinalProjectGuidelines.md](.agents/docs/FinalProjectGuidelines.md#data-model-entities).
 
 ### Package root
 
@@ -133,6 +147,7 @@ e.g. `MiasoftNanus.PetsAdoption.Backend.domain.pet.entity`. The infrastructure p
 ├── boot/
 │   └── .../boot/Main.java
 └── .agents/                     # AI agent skills, docs and feature specs (see AGENTS.md)
+    └── docs/FinalProjectGuidelines.md   # project requirements, diagrams, PostgreSQL schema
 ```
 
 ## Getting started
@@ -183,6 +198,8 @@ public class Example {
 - [ ] Define inbound/outbound ports and use-case services
 - [ ] Add Spring Boot to `infrastructure` / `boot`
 - [ ] REST, persistence (JPA) and security adapters
+- [ ] Add the PostgreSQL driver and create the schema (see the reference DDL)
+- [ ] Implement the six endpoints from the Final Project Guidelines
 
 ## AI agents
 

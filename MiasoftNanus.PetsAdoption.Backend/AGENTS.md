@@ -9,6 +9,8 @@ Instructions for AI coding agents (Claude Code, Copilot, Codex, etc.) working on
 - Modules: `domain`, `application`, `infrastructure`, `boot`.
 - Common deps (Log4j2, Lombok, JUnit 6) come from the root `build.gradle` — don't redeclare them in module builds.
 - Stage: initialization. Most packages only contain `.gitkeep` placeholders.
+- Requirements: [.agents/docs/FinalProjectGuidelines.md](.agents/docs/FinalProjectGuidelines.md) is the source of truth for the REST endpoints, data model (Pet, PetType, User, Adoption), class diagram and database schema.
+- Database: **PostgreSQL** (planned; the driver and Spring Data JPA are not added yet).
 
 ## Commands
 
@@ -94,7 +96,7 @@ DDD rules:
 |---|---|
 | `in/rest` | Driving adapters: controllers, request/response DTOs, DTO ↔ command/domain mappers. Controllers call **inbound ports** only. |
 | `in/security` | Authentication/authorization adapters. |
-| `out/jpa` | Driven adapters: JPA entities, Spring Data repositories, and classes that **implement outbound ports**, mapping JPA entity ↔ domain aggregate. |
+| `out/jpa` | Driven adapters: JPA entities, Spring Data repositories, and classes that **implement outbound ports**, mapping JPA entity ↔ domain aggregate. Target database is PostgreSQL; table/column names, types and identity keys follow the schema in `FinalProjectGuidelines.md` (e.g. `users`, never `user`, which is reserved in PostgreSQL). |
 
 - JPA entities and HTTP DTOs never leave this module.
 - Translate technical exceptions into domain/application exceptions (or HTTP errors) at the adapter.
@@ -106,7 +108,7 @@ DDD rules:
 
 ## Adding a feature (checklist)
 
-1. Read the spec in `.agents/features/` if one exists.
+1. Read [FinalProjectGuidelines.md](.agents/docs/FinalProjectGuidelines.md) and the spec in `.agents/features/` if one exists.
 2. **domain**: model/extend the aggregate, value objects, exceptions; unit-test them.
 3. **application**: add the inbound port, command, outbound port(s) and service; unit-test with fake ports.
 4. **infrastructure**: add the REST adapter and persistence adapter implementing the outbound port; integration-test them.
@@ -138,6 +140,7 @@ DDD rules:
   - `java-code-review` – reviews (also check the Dependency Rule)
   - `java-docs` – Javadoc/documentation
 - `.agents/docs/` – project documentation for agents (design notes, architecture decisions, ubiquitous-language glossary).
+  - `FinalProjectGuidelines.md` – project requirements: endpoints, entities, class diagram, PostgreSQL database diagram and reference DDL.
 - `.agents/features/` – feature specs; read the relevant spec before implementing, and add one for new features when asked.
 
 ## Git
