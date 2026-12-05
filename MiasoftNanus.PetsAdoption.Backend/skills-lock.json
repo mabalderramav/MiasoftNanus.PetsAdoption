@@ -1,5 +1,19 @@
 {
   "skills": {
+    "add-cucumber-tests": {
+      "commit": "61329facb74bd12b941860bbce7edf2b032f3cde",
+      "computedHash": "22b76b3caed3678b82aef43b6969b03637181941c9e08116219569d21889abb2",
+      "skillPath": "skills/add-cucumber-tests/SKILL.md",
+      "source": "Decathlon/tzatziki",
+      "sourceType": "github"
+    },
+    "cucumber-best-practices": {
+      "commit": "162b86b81857c0acca9fdccfcf499120e9c6d85c",
+      "computedHash": "0092afa98ac395f0f7809a5efe51a18ad4b186791fe76d7df9f08f269a59142d",
+      "skillPath": "plugins/tools/cucumber/skills/cucumber-best-practices/SKILL.md",
+      "source": "TheBushidoCollective/han",
+      "sourceType": "github"
+    },
     "dr-jskill": {
       "commit": "a91663785f682a753cc6aa3ddf7d11b8e60472bb",
       "computedHash": "a861de192cc4b14989e5dc0fb9efece36523fa0ff27b169d7e057bf9971fc705",
