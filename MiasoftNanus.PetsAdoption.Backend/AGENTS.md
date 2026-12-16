@@ -58,12 +58,12 @@ boot ──► infrastructure ──► application ──► domain
 
 ### `domain` — DDD model (Clean: Entities)
 
-One package per aggregate: `pet`, `petType`, `adoption`, `user`. Each contains (`petType` has no `objectValue` package yet; create it when needed):
+One package per aggregate: `pet`, `petType`, `adoption`, `user`. Each contains (`petType` has no `valueObject` package yet; create it when needed):
 
 | Package | Put here |
 |---|---|
 | `entity` | Aggregate root + internal entities. Have identity and **behavior** (methods that enforce invariants), not just getters/setters. |
-| `objectValue` | Immutable value objects, implemented as `record`s, validated in the constructor (e.g. `PetId`, `Email`, `Age`). |
+| `valueObject` | Immutable value objects, implemented as `record`s, validated in the constructor (e.g. `PetId`, `Email`, `Age`). |
 | `enum` | Enumerations of the aggregate (e.g. adoption status). |
 | `error` | Error codes/descriptors for the aggregate. |
 | `exception` | Domain exceptions thrown when a rule/invariant is violated. |

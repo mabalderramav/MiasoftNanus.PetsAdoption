@@ -110,12 +110,12 @@ Each aggregate lives in its own package under `domain/.../domain/`:
 | `adoption` | An adoption request/process linking a user and a pet |
 | `user` | Adopters and publishers |
 
-Aggregates share the same internal structure (`petType` currently has no `objectValue` package):
+Aggregates share the same internal structure (`petType` currently has no `valueObject` package):
 
 | Package | Contents |
 |---|---|
 | `entity` | Aggregate root and internal entities (identity + behavior) |
-| `objectValue` | Immutable value objects (e.g. `PetId`, `Email`, `Age`) |
+| `valueObject` | Immutable value objects (e.g. `PetId`, `Email`, `Age`) |
 | `enum` | Enumerations (e.g. adoption status) |
 | `error` | Error codes/descriptors for the aggregate |
 | `exception` | Domain exceptions thrown when invariants are violated |
