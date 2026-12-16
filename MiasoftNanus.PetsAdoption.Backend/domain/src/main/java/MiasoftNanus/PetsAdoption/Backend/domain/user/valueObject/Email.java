@@ -21,7 +21,7 @@ public record Email(String value) {
     public static final int MAX_LENGTH = 255;
 
     private static final Pattern PATTERN = Pattern.compile(
-            "^[A-Za-z0-9+_-]+(\\.[A-Za-z0-9+_-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)*\\.[A-Za-z]{2,}$");
+            "^[A-Za-z0-9+_-]++(?:\\.[A-Za-z0-9+_-]++)*+@(?:[A-Za-z0-9-]++\\.)++[A-Za-z]{2,}+$");
 
     /**
      * Validates the email address.

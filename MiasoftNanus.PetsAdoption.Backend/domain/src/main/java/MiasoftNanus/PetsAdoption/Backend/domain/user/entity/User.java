@@ -20,7 +20,7 @@ import lombok.ToString;
 public class User extends Entity {
 
     /**
-     * Maximum number of characters allowed for the user name.
+     * Maximum number of characters allowed for the username.
      */
     public static final int NAME_MAX_LENGTH = 100;
 
