@@ -12,6 +12,6 @@ public class PetTypeReferenceIdCannotBeNegativeException extends PetTypeDomainEx
      * @param id the negative pet type reference ID that caused the exception.
      */
     public PetTypeReferenceIdCannotBeNegativeException(long id) {
-        super(String.format("Pet type reference id: [%d] cannot be negative.", id));
+        super(String.format("Pet type reference id [%d] cannot be negative.", id));
     }
 }

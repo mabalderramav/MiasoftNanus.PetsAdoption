@@ -1,13 +1,12 @@
 package MiasoftNanus.PetsAdoption.Backend.domain.user.exception;
 
 /**
- * Represents a specific exception related to the User domain within the application.
- * This exception can be used to indicate errors or violations of business rules specific to User entities.
+ * Represents an exception that is thrown when an email address is null or does not have a valid format.
  */
 public class UserEmailFormatException extends UserDomainException {
 
     /**
-     * Constructs a new EmailFormatException with the specified email address.
+     * Constructs a new UserEmailFormatException with the specified email address.
      *
      * @param email the email address that caused the exception.
      */

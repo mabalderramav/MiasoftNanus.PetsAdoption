@@ -11,6 +11,6 @@ public class PetTypeNameCannotBeNullOrBlankException extends PetTypeDomainExcept
      * Constructs a new PetTypeNameCannotBeNullOrBlankException with a default error message.
      */
     public PetTypeNameCannotBeNullOrBlankException() {
-        super("Name of PetType cannot be null or blank.");
+        super("Pet type name cannot be null or blank.");
     }
 }

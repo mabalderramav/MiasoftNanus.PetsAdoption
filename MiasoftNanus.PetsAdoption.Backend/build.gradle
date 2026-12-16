@@ -28,7 +28,23 @@ allprojects {
 
             testImplementation platform('org.junit:junit-bom:6.1.3')
             testImplementation 'org.junit.jupiter:junit-jupiter'
+            testImplementation 'org.assertj:assertj-core:3.27.7'
             testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        }
+
+        // Gradle reads a --tests pattern that starts with an uppercase letter as a simple class name
+        // ("FooTest.method"). Our base package starts with an uppercase letter (MiasoftNanus...), so
+        // fully qualified patterns, which IDEs such as IntelliJ send, would match no test.
+        // Prefixing them with '*' makes Gradle match them against the fully qualified test name.
+        tasks.withType(Test).configureEach {
+            doFirst {
+                def patterns = filter.commandLineIncludePatterns
+                if (patterns.any { it.startsWith('MiasoftNanus.') }) {
+                    filter.commandLineIncludePatterns = patterns.collect {
+                        it.startsWith('MiasoftNanus.') ? "*${it}".toString() : it
+                    }
+                }
+            }
         }
     }
 }

@@ -1,13 +1,13 @@
 package MiasoftNanus.PetsAdoption.Backend.domain.user.exception;
 
 /**
- * Represents a specific exception related to the User domain within the application.
- * This exception can be used to indicate errors or violations of business rules specific to User entities.
+ * Represents an exception that is thrown when a phone number is null or does not have a valid format
+ * (an optional leading {@code +} followed by 10 to 15 digits).
  */
 public class UserPhoneNumberFormatException extends UserDomainException {
 
     /**
-     * Constructs a new PhoneNumberFormatException with the specified phone number.
+     * Constructs a new UserPhoneNumberFormatException with the specified phone number.
      *
      * @param phoneNumber the phone number that caused the exception.
      */

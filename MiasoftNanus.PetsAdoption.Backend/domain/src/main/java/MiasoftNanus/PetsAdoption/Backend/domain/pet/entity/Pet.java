@@ -3,18 +3,25 @@ package MiasoftNanus.PetsAdoption.Backend.domain.pet.entity;
 import MiasoftNanus.PetsAdoption.Backend.domain.abstraction.Entity;
 import MiasoftNanus.PetsAdoption.Backend.domain.pet.exception.PetIdCannotBeNegativeException;
 import MiasoftNanus.PetsAdoption.Backend.domain.pet.exception.PetNameCannotBeNullOrBlankException;
+import MiasoftNanus.PetsAdoption.Backend.domain.pet.exception.PetNameTooLongException;
 import MiasoftNanus.PetsAdoption.Backend.domain.pet.exception.PetRangeAgeException;
 import MiasoftNanus.PetsAdoption.Backend.domain.petType.exception.PetTypeReferenceIdCannotBeNegativeException;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
 
 /**
  * Represents a pet entity in the adoption system.
  * This class extends the generic Entity class and adds specific attributes related to pets.
  */
-@EqualsAndHashCode(callSuper = true)
-@Data
+@Getter
+@ToString(callSuper = true)
 public class Pet extends Entity {
+
+    /**
+     * Maximum number of characters allowed for the pet name.
+     */
+    public static final int NAME_MAX_LENGTH = 100;
+
     private final String name;
     private final int age;
     private final boolean available;
@@ -38,10 +45,11 @@ public class Pet extends Entity {
      * @param available indicates whether the pet is available for adoption.
      * @param petTypeId the unique identifier of the pet type associated with this pet.
      * @return a new instance of Pet.
-     * @throws PetIdCannotBeNegativeException               if the id is negative.
-     * @throws PetNameCannotBeNullOrBlankException if the name is null or blank.
-     * @throws PetRangeAgeException                if the age is outside the valid range (0-20).
-     * @throws PetTypeReferenceIdCannotBeNegativeException  if the petTypeId is negative.
+     * @throws PetIdCannotBeNegativeException              if the id is negative.
+     * @throws PetNameCannotBeNullOrBlankException         if the name is null or blank.
+     * @throws PetNameTooLongException                     if the name exceeds {@link #NAME_MAX_LENGTH} characters.
+     * @throws PetRangeAgeException                        if the age is outside the valid range (0-20).
+     * @throws PetTypeReferenceIdCannotBeNegativeException if the petTypeId is negative.
      */
     public static Pet create(final long id,
                              final String name,
@@ -54,6 +62,10 @@ public class Pet extends Entity {
 
         if (name == null || name.isBlank()) {
             throw new PetNameCannotBeNullOrBlankException();
+        }
+
+        if (name.length() > NAME_MAX_LENGTH) {
+            throw new PetNameTooLongException(name.length());
         }
 
         if (age < 0 || age > 20) {
