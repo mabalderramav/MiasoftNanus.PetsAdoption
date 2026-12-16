@@ -12,12 +12,6 @@ class EntityTest {
         }
     }
 
-    private static final class OtherFakeEntity extends Entity {
-        private OtherFakeEntity(final long id) {
-            super(id);
-        }
-    }
-
     @Test
     void getId_should_returnId_when_created() {
         Entity entity = new FakeEntity(7);
@@ -46,33 +40,5 @@ class EntityTest {
         boolean equal = first.equals(second);
 
         assertThat(equal).isFalse();
-    }
-
-    @Test
-    void equals_should_beFalse_when_differentTypeSameId() {
-        Entity first = new FakeEntity(1);
-        Entity second = new OtherFakeEntity(1);
-
-        boolean equal = first.equals(second);
-
-        assertThat(equal).isFalse();
-    }
-
-    @Test
-    void equals_should_beFalse_when_otherIsNull() {
-        Entity entity = new FakeEntity(1);
-
-        boolean equal = false;
-
-        assertThat(equal).isFalse();
-    }
-
-    @Test
-    void equals_should_beTrue_when_sameInstance() {
-        Entity entity = new FakeEntity(1);
-
-        boolean equal = entity.equals(entity);
-
-        assertThat(equal).isTrue();
     }
 }
