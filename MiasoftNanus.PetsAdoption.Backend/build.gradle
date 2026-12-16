@@ -1,3 +1,6 @@
+import org.gradle.api.tasks.testing.logging.TestExceptionFormat
+import org.gradle.api.tasks.testing.logging.TestLogEvent
+
 plugins {
     id 'java'
 }
@@ -28,7 +31,49 @@ allprojects {
 
             testImplementation platform('org.junit:junit-bom:6.1.3')
             testImplementation 'org.junit.jupiter:junit-jupiter'
+            testImplementation 'org.assertj:assertj-core:3.27.7'
             testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+        }
+
+        // Gradle reads a --tests pattern that starts with an uppercase letter as a simple class name
+        // ("FooTest.method"). Our base package starts with an uppercase letter (MiasoftNanus...), so
+        // fully qualified patterns, which IDEs such as IntelliJ send, would match no test.
+        // Prefixing them with '*' makes Gradle match them against the fully qualified test name.
+        tasks.withType(Test).configureEach {
+            useJUnitPlatform()
+
+            // Always run the tests when the task is requested, instead of reporting UP-TO-DATE
+            // (Gradle would otherwise skip them when nothing changed since the last run).
+            outputs.upToDateWhen { false }
+
+            // Gradle prints nothing about tests by default: show each test and a per-task summary.
+            testLogging {
+                events = [TestLogEvent.PASSED, TestLogEvent.SKIPPED, TestLogEvent.FAILED] as Set
+                exceptionFormat = TestExceptionFormat.FULL
+            }
+            def taskPath = path
+            def taskLogger = logger
+            addTestListener(new TestListener() {
+                void beforeSuite(TestDescriptor suite) {}
+                void beforeTest(TestDescriptor test) {}
+                void afterTest(TestDescriptor test, TestResult result) {}
+                void afterSuite(TestDescriptor suite, TestResult result) {
+                    if (suite.parent == null) {
+                        taskLogger.lifecycle("${taskPath}: ${result.resultType} - ${result.testCount} tests, " +
+                                "${result.successfulTestCount} passed, ${result.failedTestCount} failed, " +
+                                "${result.skippedTestCount} skipped")
+                    }
+                }
+            })
+
+            doFirst {
+                def patterns = filter.commandLineIncludePatterns
+                if (patterns.any { it.startsWith('MiasoftNanus.') }) {
+                    filter.commandLineIncludePatterns = patterns.collect {
+                        it.startsWith('MiasoftNanus.') ? "*${it}".toString() : it
+                    }
+                }
+            }
         }
     }
 }

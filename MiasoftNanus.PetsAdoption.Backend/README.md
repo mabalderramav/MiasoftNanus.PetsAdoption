@@ -2,7 +2,7 @@
 
 Backend for the **MiasoftNanus Pets Adoption** platform: a service for publishing pets, classifying them by type, and managing adoption requests between users.
 
-> **Status:** project initialization. The module layout, build and inter-module dependencies are in place; business code has not been written yet.
+> **Status:** the domain model (`pet`, `petType`, `user`, `adoption`) is implemented and unit-tested. The application, infrastructure and boot modules are still placeholders.
 
 ## Requirements
 
@@ -22,13 +22,13 @@ The full requirements, including the class diagram, the database diagram and a r
 | Area | Choice |
 |---|---|
 | Language | Java 25 (Gradle toolchain) |
-| Build | Gradle 9.9.3 (wrapper included), multi-module |
+| Build | Gradle 9.9.4 (wrapper included), multi-module |
 | Logging | Log4j2 2.26.1 (`log4j2.xml` per module) |
 | Boilerplate | Lombok 1.18.48 |
-| Tests | JUnit 6 (Jupiter, via `junit-bom` 6.1.3) |
+| Tests | JUnit 6 (Jupiter, via `junit-bom` 6.1.3) + AssertJ 3.27.7 |
 | Database | PostgreSQL (planned, not wired yet) |
 
-Shared dependencies are declared once in the root `build.gradle` (`allprojects { plugins.withId('java') { ... } }`), so every module gets logging, Lombok and JUnit automatically.
+Shared dependencies are declared once in the root `build.gradle` (`allprojects { plugins.withId('java') { ... } }`), so every module gets logging, Lombok, JUnit and AssertJ automatically.
 
 ## Architecture
 
@@ -110,17 +110,28 @@ Each aggregate lives in its own package under `domain/.../domain/`:
 | `adoption` | An adoption request/process linking a user and a pet |
 | `user` | Adopters and publishers |
 
-Aggregates share the same internal structure (`petType` currently has no `objectValue` package):
+Shared building blocks live in `abstraction`:
+
+| Class | Contents |
+|---|---|
+| `Entity` | Base class of every aggregate; holds the `long id`. Entities are equal when they have the same type and the same id. |
+| `DomainException` | Root of every domain exception (unchecked) |
+
+Every aggregate has an `entity` and an `exception` package; the others are created when first needed (today only `user` has a `valueObject` package):
 
 | Package | Contents |
 |---|---|
 | `entity` | Aggregate root and internal entities (identity + behavior) |
-| `objectValue` | Immutable value objects (e.g. `PetId`, `Email`, `Age`) |
-| `enum` | Enumerations (e.g. adoption status) |
-| `error` | Error codes/descriptors for the aggregate |
+| `valueObject` | Immutable value objects (e.g. `Email`, `Phone`) |
+| `enums` | Enumerations (e.g. adoption status) — not yet created |
+| `error` | Error codes/descriptors for the aggregate — not yet created |
 | `exception` | Domain exceptions thrown when invariants are violated |
 
-Aggregates reference each other **by ID only** (e.g. `Adoption` holds a `PetId` and a `UserId`, not `Pet` / `User` objects). Fields of each entity are defined in [FinalProjectGuidelines.md](.agents/docs/FinalProjectGuidelines.md#data-model-entities).
+Aggregates are created through a static `create(...)` factory that validates every field (e.g. names are mandatory and at most 100 characters, a pet's age is 0–20, a user needs a valid `Email` and `Phone`, and an adoption date cannot be in the future). `Adoption.create(...)` receives a `java.time.Clock`, so "now" is supplied by the caller and is testable.
+
+Exceptions form a hierarchy: `DomainException` → `<Aggregate>DomainException` (e.g. `PetDomainException`) → specific exception (e.g. `PetIdCannotBeNegativeException`, `PetNameTooLongException`).
+
+Aggregates reference each other **by ID only**. IDs are currently plain `long` values (e.g. `Adoption` holds `long petId` and `long userId`, not `Pet` / `User` objects); dedicated ID value objects may be introduced later. Fields of each entity are defined in [FinalProjectGuidelines.md](.agents/docs/FinalProjectGuidelines.md#data-model-entities).
 
 ### Package root
 
@@ -138,8 +149,10 @@ e.g. `MiasoftNanus.PetsAdoption.Backend.domain.pet.entity`. The infrastructure p
 ├── settings.gradle              # modules: application, domain, infrastructure, boot
 ├── gradle.properties            # daemon JVM args (needed for Java 24+)
 ├── domain/
-│   └── .../domain/{pet,adoption,user}/{entity,objectValue,enum,error,exception}
-│   └── .../domain/petType/{entity,enum,error,exception}
+│   ├── src/main/java/.../domain/abstraction/            # Entity, DomainException
+│   ├── src/main/java/.../domain/{pet,petType,adoption}/{entity,exception}
+│   ├── src/main/java/.../domain/user/{entity,exception,valueObject}
+│   └── src/test/java/.../domain/...                     # unit tests, same packages
 ├── application/
 │   └── .../application/{port/in,port/iout,command,service}
 ├── infrastructure/
@@ -174,7 +187,7 @@ e.g. `MiasoftNanus.PetsAdoption.Backend.domain.pet.entity`. The infrastructure p
 
 | Layer | Test type |
 |---|---|
-| `domain` | Pure unit tests of aggregates and value objects — no mocks, no frameworks |
+| `domain` | Pure unit tests of aggregates, value objects and exceptions with JUnit + AssertJ — no mocks (no Mockito), no frameworks; time is fixed with `Clock.fixed(...)` |
 | `application` | Unit tests of use cases with fake/mocked outbound ports |
 | `infrastructure` | Integration tests of adapters (REST, persistence) |
 | `boot` | End-to-end / smoke tests of the wired application |
@@ -193,8 +206,8 @@ public class Example {
 ## Roadmap
 
 - [x] Wire module dependencies (`project(':domain')`, etc.) in each `build.gradle`
-- [ ] Resolve package naming issues (`enum` is a reserved Java keyword; `port/iout` vs `port/out`)
-- [ ] Model the `pet`, `petType`, `user` and `adoption` aggregates
+- [ ] Resolve package naming issues (`port/iout` vs `port/out`; aggregates use `enums`, never `enum`, when enumerations are added)
+- [x] Model the `pet`, `petType`, `user` and `adoption` aggregates (first version, with unit tests)
 - [ ] Define inbound/outbound ports and use-case services
 - [ ] Add Spring Boot to `infrastructure` / `boot`
 - [ ] REST, persistence (JPA) and security adapters
